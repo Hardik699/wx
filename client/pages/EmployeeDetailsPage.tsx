@@ -126,7 +126,7 @@ const generatePayslipPDF = async (employee: Employee, record: any) => {
 
       <!-- Company Header -->
       <div style="text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px;">
-        <h1 style="margin: 0; font-size: 18px; font-weight: bold;">INFOSEUM IT OPC PVT LTD.</h1>
+        <h1 style="margin: 0; font-size: 18px; font-weight: bold;">WYZENTIQA XCELLENCCE</h1>
         <p style="margin: 5px 0 0 0; font-size: 11px;">Imperial Heights -701, Near Akshar Chowk, Atladra, Vadodara-390012 Gujarat</p>
       </div>
 
@@ -295,7 +295,7 @@ const generatePayslipPDF = async (employee: Employee, record: any) => {
 
       <!-- Footer -->
       <div style="text-align: center; margin-top: 40px;">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Ctext x='10' y='30' font-size='12' font-weight='bold'%3EInfoseum%3C/text%3E%3C/svg%3E" style="height: 30px; margin: 10px 0;" />
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='40'%3E%3Ctext x='10' y='30' font-size='12' font-weight='bold'%3EWyzentiqa Xcellencce%3C/text%3E%3C/svg%3E" style="height: 30px; margin: 10px 0;" />
         <p style="margin: 15px 0 0 0; font-size: 11px; color: #666;">This is a system generated slip</p>
       </div>
     </div>

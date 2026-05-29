@@ -99,7 +99,7 @@ table { width:100%; border-collapse:collapse; margin:0 0 10px 0; }
 <!-- Header -->
 <div style="background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;">
   <div>
-    <div style="font-size:14px;font-weight:800;color:#fff;">INFOSEUM IT OPC PVT LTD.</div>
+    <div style="font-size:14px;font-weight:800;color:#fff;">WYZENTIQA XCELLENCCE</div>
     <div style="font-size:8px;color:#bfdbfe;margin-top:2px;font-weight:500;">Imperial Heights -701, Near Akshar Chowk, Atladra, Vadodara-390012, Gujarat</div>
   </div>
   <div style="text-align:right;">

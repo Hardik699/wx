@@ -128,7 +128,12 @@ export default function ITPage() {
   }, [employees, records, employeeId]);
 
   const availableTables = useMemo(
-    () => Array.from({ length: 32 }, (_, i) => String(i + 1)),
+    () => [
+      "Room1",
+      "Room2", 
+      "IT",
+      ...Array.from({ length: 32 }, (_, i) => `Table ${i + 1}`)
+    ],
     [],
   );
 
@@ -858,23 +863,21 @@ export default function ITPage() {
                 )}
               </div>
 
-              {!hasAssignedTable && (
-                <div className="space-y-2">
-                  <Label className="text-slate-300">Table Number</Label>
-                  <Select value={tableNumber} onValueChange={setTableNumber}>
-                    <SelectTrigger className="bg-slate-800/50 border-slate-700 text-white">
-                      <SelectValue placeholder="Select table (1-32)" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-slate-800 border-slate-700 text-white max-h-64">
-                      {filteredTables.map((n) => (
-                        <SelectItem key={`table-${n}`} value={n}>
-                          {n}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              )}
+              <div className="space-y-2">
+                <Label className="text-slate-300">Table Number</Label>
+                <Select value={tableNumber} onValueChange={setTableNumber}>
+                  <SelectTrigger className="bg-slate-800/50 border-slate-700 text-white">
+                    <SelectValue placeholder="Select table (1-32)" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-slate-800 border-slate-700 text-white max-h-64">
+                    {filteredTables.map((n) => (
+                      <SelectItem key={`table-${n}`} value={n}>
+                        {n}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
 
               {/* Emails */}
               <div className="md:col-span-3 space-y-2">

@@ -1155,13 +1155,40 @@ export default function HRDashboard() {
       );
       await saveDepartments(updatedDepartments);
 
-      // Send notification to IT department
+      // Send notification to IT department (localStorage)
       notifyNewEmployee(
         employee.employeeId,
         employee.fullName,
         employee.department,
         employee.tableNumber,
       );
+
+      // Send IT notification email to admin
+      try {
+        const emailResponse = await fetch("/api/employees/notify-it", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            employeeId: employee.employeeId,
+            employeeName: employee.fullName,
+            department: employee.department,
+            tableNumber: employee.tableNumber,
+            email: employee.email,
+          }),
+        });
+
+        const emailResult = await emailResponse.json();
+        if (emailResult.success) {
+          console.log("✅ IT notification email sent successfully");
+        } else {
+          console.warn("⚠️ IT notification email failed:", emailResult.error);
+        }
+      } catch (emailError) {
+        console.error("❌ Error sending IT notification email:", emailError);
+        // Don't block employee creation if email fails
+      }
 
       // Reset form
       setNewEmployee({
@@ -2340,20 +2367,11 @@ Generated on: ${new Date().toLocaleString()}
                                             e.status === "active" &&
                                             e.tableNumber,
                                         )
-                                        .map((e) => {
-                                          const num = parseInt(
-                                            e.tableNumber,
-                                            10,
-                                          );
-                                          return !Number.isNaN(num)
-                                            ? num
-                                            : null;
-                                        })
-                                        .filter((n) => n !== null),
-                                    ).has(n),
+                                        .map((e) => e.tableNumber),
+                                    ).has(`Table ${n}`),
                                 )
                                 .map((n) => (
-                                  <SelectItem key={n} value={String(n)}>
+                                  <SelectItem key={n} value={`Table ${n}`}>
                                     Table {n}
                                   </SelectItem>
                                 ))}
@@ -2923,11 +2941,7 @@ Generated on: ${new Date().toLocaleString()}
                                     #
                                   </span>
                                   <span>
-                                    {employee.tableNumber
-                                      ? isNaN(Number(employee.tableNumber))
-                                        ? employee.tableNumber
-                                        : `Table ${employee.tableNumber}`
-                                      : "-"}
+                                    {employee.tableNumber || "-"}
                                   </span>
                                 </div>
                                 {employee.joiningDate && (
@@ -4738,6 +4752,7 @@ Generated on: ${new Date().toLocaleString()}
                             {/* Numeric table options (1-32) */}
                             {Array.from({ length: 32 }, (_, i) => i + 1)
                               .filter((n) => {
+                                const tableValue = `Table ${n}`;
                                 const taken = new Set(
                                   employees
                                     .filter(
@@ -4747,16 +4762,17 @@ Generated on: ${new Date().toLocaleString()}
                                           employeeDetailModal.employee!.id &&
                                         e.tableNumber,
                                     )
-                                    .map((e) => {
-                                      const num = parseInt(e.tableNumber, 10);
-                                      return !Number.isNaN(num) ? num : null;
-                                    })
-                                    .filter((x) => x !== null),
+                                    .map((e) => e.tableNumber),
                                 );
-                                return !taken.has(n);
+                                // Include current employee's table
+                                const currentTable = employeeDetailModal.employee!.tableNumber;
+                                return (
+                                  !taken.has(tableValue) ||
+                                  currentTable === tableValue
+                                );
                               })
                               .map((n) => (
-                                <SelectItem key={n} value={String(n)}>
+                                <SelectItem key={n} value={`Table ${n}`}>
                                   Table {n}
                                 </SelectItem>
                               ))}

@@ -18,6 +18,8 @@ import DemoDataView from "./pages/DemoDataView";
 import GoogleSheetsConfig from "./pages/GoogleSheetsConfig";
 import GoogleAppsScriptConfig from "./pages/GoogleAppsScriptConfig";
 import LoginLogs from "./pages/LoginLogs";
+import Helpdesk from "./pages/Helpdesk";
+import HelpdeskSettings from "./pages/HelpdeskSettings";
 
 export default function App() {
   return (
@@ -45,6 +47,8 @@ export default function App() {
         element={<GoogleAppsScriptConfig />}
       />
       <Route path="/login-logs" element={<LoginLogs />} />
+      <Route path="/helpdesk" element={<Helpdesk />} />
+      <Route path="/helpdesk/settings" element={<HelpdeskSettings />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>

@@ -27,6 +27,9 @@ import { encryptPDF } from "./routes/pdf-encrypt";
 import { settingsRouter } from "./routes/settings";
 import { dbBackupRouter } from "./routes/db-backup";
 import { loginLogsRouter } from "./routes/login-logs";
+import * as helpdeskRoutes from "./routes/helpdesk";
+import * as helpdeskMonitor from "./routes/helpdesk-monitor";
+import { startEmailMonitoring } from "./services/imapMonitor";
 
 export function createServer() {
   const app = express();
@@ -36,6 +39,10 @@ export function createServer() {
     .then(() => {
       seedUsers();
       seedSalaryRecords();
+      // Start email monitoring for helpdesk
+      startEmailMonitoring().catch((error) => {
+        console.log("Email monitoring not started:", error.message);
+      });
     })
     .catch((error) => {
       console.error("Failed to initialize MongoDB:", error);
@@ -100,6 +107,22 @@ export function createServer() {
   app.use("/api/settings", settingsRouter);
   app.use("/api/db-backup", dbBackupRouter);
   app.use("/api/login-logs", loginLogsRouter);
+
+  // Helpdesk API
+  app.get("/api/helpdesk/tickets", helpdeskRoutes.getAllTickets);
+  app.get("/api/helpdesk/tickets/:ticketId", helpdeskRoutes.getTicketById);
+  app.post("/api/helpdesk/tickets", helpdeskRoutes.createTicket);
+  app.put("/api/helpdesk/tickets/:ticketId/status", helpdeskRoutes.updateStatus);
+  app.put("/api/helpdesk/tickets/:ticketId/priority", helpdeskRoutes.updatePriority);
+  app.post("/api/helpdesk/tickets/:ticketId/reply", helpdeskRoutes.addReply);
+  app.delete("/api/helpdesk/tickets/:ticketId", helpdeskRoutes.deleteTicket);
+  app.get("/api/helpdesk/stats", helpdeskRoutes.getStats);
+  app.get("/api/helpdesk/settings", helpdeskRoutes.getSettings);
+  app.put("/api/helpdesk/settings", helpdeskRoutes.updateSettings);
+  app.post("/api/helpdesk/test-email", helpdeskRoutes.testEmailConfig);
+  app.post("/api/helpdesk/monitor/start", helpdeskMonitor.startMonitoring);
+  app.post("/api/helpdesk/monitor/stop", helpdeskMonitor.stopMonitoring);
+  app.get("/api/helpdesk/monitor/status", helpdeskMonitor.getStatus);
 
   // Clear data API (for development/testing)
   app.use("/api/clear-data", clearDataRouter);

@@ -196,6 +196,47 @@ const deleteEmployee: RequestHandler = async (req, res) => {
   }
 };
 
+// Send IT notification for new employee
+const sendITNotificationEmail: RequestHandler = async (req, res) => {
+  try {
+    const { employeeId, employeeName, department, tableNumber, email } = req.body;
+
+    if (!employeeId || !employeeName || !department || !tableNumber || !email) {
+      return res.status(400).json({
+        success: false,
+        error: "Missing required fields",
+      });
+    }
+
+    const { sendITNotification } = await import("../services/emailService");
+    const result = await sendITNotification(
+      employeeId,
+      employeeName,
+      department,
+      tableNumber,
+      email
+    );
+
+    if (result.success) {
+      res.json({
+        success: true,
+        message: "IT notification email sent successfully",
+      });
+    } else {
+      res.status(500).json({
+        success: false,
+        error: result.error || "Failed to send IT notification",
+      });
+    }
+  } catch (error) {
+    console.error("Error sending IT notification:", error);
+    res.status(500).json({
+      success: false,
+      error: error instanceof Error ? error.message : "Failed to send IT notification",
+    });
+  }
+};
+
 // Get employees by department
 const getEmployeesByDepartment: RequestHandler = async (req, res) => {
   try {
@@ -247,6 +288,7 @@ router.get("/department/:department", getEmployeesByDepartment);
 router.get("/status/:status", getEmployeesByStatus);
 router.get("/:id", getEmployeeById);
 router.post("/", createEmployee);
+router.post("/notify-it", sendITNotificationEmail);
 router.put("/:id", updateEmployee);
 router.delete("/:id", deleteEmployee);
 

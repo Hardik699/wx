@@ -78,7 +78,7 @@ interface Employee {
 }
 
 // Company Information (Fixed for all payslips)
-const COMPANY_NAME = "INFOSEUM IT OPC PVT LTD.";
+const COMPANY_NAME = "WYZENTIQA XCELLENCCE";
 const COMPANY_ADDRESS = "Imperial Heights -701, Near Akshar Chowk, Atladra, Vadodara-390012,Gujarat";
 
 export default function PayslipPage() {
